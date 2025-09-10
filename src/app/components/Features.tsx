@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import Image from 'next/image';
 
 // Counter increment hook for the first feature
 function useOrderCounter(isVisible: boolean) {
@@ -466,10 +467,21 @@ export default function Features() {
   return (
     <section 
       id="features-section" 
-      className="pt-32 pb-32 lg:pt-40 lg:pb-40 bg-slate-50 -mt-4 relative"
+      className="pt-32 pb-32 lg:pt-40 lg:pb-40 bg-slate-50 -mt-4 relative overflow-hidden"
       aria-label="Product features and capabilities"
     >
-      {/* Industrial Grid Pattern */}
+      {/* Anchr Logo */}
+      <div className="absolute top-8 left-8 z-10">
+        <Image
+          src="/Anchr_logo-black_on_transparent.png"
+          alt="Anchr Logo"
+          width={120}
+          height={40}
+          className="opacity-90"
+        />
+      </div>
+
+      {/* Subtle Grid Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="h-full w-full" style={{
           backgroundImage: `
@@ -500,14 +512,14 @@ export default function Features() {
                 {/* Feature Header */}
                 <div className="space-y-6">
                   <div className="flex items-center space-x-4">
-                    <div className="w-16 h-16 bg-slate-700 border border-blue-500/30 flex items-center justify-center text-blue-100 shadow-md modern-shadow">
+                    <div className="w-16 h-16 bg-slate-700 border border-red-500/30 flex items-center justify-center text-white shadow-lg">
                       {feature.icon}
                     </div>
                     <div>
                       <div className="text-4xl font-extrabold text-slate-900" style={{ fontFamily: 'var(--font-poppins)' }}>
                         {feature.stats.primary}
                       </div>
-                      <div className="text-sm text-slate-600 tracking-wide" style={{ fontFamily: 'var(--font-poppins)' }}>
+                      <div className="text-sm text-red-600 tracking-wide" style={{ fontFamily: 'var(--font-poppins)' }}>
                         {feature.stats.secondary}
                       </div>
                     </div>
@@ -527,10 +539,10 @@ export default function Features() {
                   {feature.benefits.map((benefit, benefitIndex) => (
                     <div 
                       key={benefitIndex}
-                      className="flex items-center space-x-3 p-4 bg-white/70 border border-slate-200 rounded-xl shadow-sm animate-fade-in"
+                      className="flex items-center space-x-3 p-4 bg-white border border-slate-200 rounded-xl shadow-sm animate-fade-in"
                       style={{animationDelay: `${(benefitIndex + 1) * 0.1}s`}}
                     >
-                      <div className="w-2.5 h-2.5 rounded-full bg-slate-900"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-red-500"></div>
                       <span className="text-slate-800 text-sm" style={{ fontFamily: 'var(--font-poppins)' }}>
                         {benefit}
                       </span>
